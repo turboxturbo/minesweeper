@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MinesweeperDesktop.ViewModels"
+             x:Class="MinesweeperDesktop.Views.TheGameView"
+             x:DataType="vm:TheGameViewModel"
+             x:Name="GameView">
+
+    <Grid Background="#F5F5F7" RowDefinitions="Auto,*,Auto">
+        <Grid Margin="42,28,42,16" ColumnDefinitions="*,Auto,*">
+            <TextBlock Text="Сапёр"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="#1D1D1F"
+                       VerticalAlignment="Center" />
+
+            <Border Grid.Column="1"
+                    Padding="16,8"
+                    CornerRadius="12"
+                    Background="White"
+                    BorderBrush="#E5E5EA"
+                    BorderThickness="1">
+                <TextBlock Text="{Binding TimeText}"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           Foreground="#1D1D1F" />
+            </Border>
+
+            <TextBlock Grid.Column="2"
+                       Text="{Binding StatusText}"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Foreground="#6E6E73" />
+        </Grid>
+
+        <Border Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Padding="12"
+                Background="White"
+                BorderBrush="#E5E5EA"
+                BorderThickness="1"
+                CornerRadius="16">
+            <ItemsControl ItemsSource="{Binding Cells}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Rows="{Binding Rows}"
+                                     Columns="{Binding Cols}" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:GameCellViewModel">
+                        <Button Classes="game-cell"
+                                Content="{Binding Text}"
+                                Command="{Binding OpenCommand}"
+                                Background="{Binding Background}"
+                                Foreground="{Binding Foreground}"
+                                PointerPressed="CellPointerPressed" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+
+        <TextBlock Grid.Row="2"
+                   Text="Левая кнопка мыши — открыть клетку · правая — поставить флаг"
+                   HorizontalAlignment="Center"
+                   Margin="0,12,0,24"
+                   Foreground="#6E6E73" />
+    </Grid>
+</UserControl>

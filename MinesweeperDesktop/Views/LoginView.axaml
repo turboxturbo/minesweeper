@@ -1,0 +1,41 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MinesweeperDesktop.ViewModels"
+             x:Class="MinesweeperDesktop.Views.LoginView"
+             x:DataType="vm:LoginViewModel">
+    <Grid ColumnDefinitions="*,440,*">
+        <Grid.Background>#F5F5F7</Grid.Background>
+        <Border Grid.Column="1"
+                VerticalAlignment="Center"
+                Margin="24"
+                Padding="38"
+                CornerRadius="16"
+                Background="White"
+                BorderBrush="#E5E5EA"
+                BorderThickness="1">
+            <StackPanel Spacing="14">
+                <TextBlock Text="Сапёр" FontSize="32" FontWeight="Bold"
+                           Foreground="#1D1D1F" HorizontalAlignment="Center" />
+                <TextBlock Text="Войдите, чтобы сохранять результаты игр"
+                           Foreground="#6E6E73" HorizontalAlignment="Center" Margin="0,0,0,18" />
+
+                <TextBlock Text="Логин" Foreground="#1D1D1F" FontWeight="SemiBold" />
+                <TextBox PlaceholderText="Введите логин"
+                         Text="{Binding Login, Mode=TwoWay}" />
+
+                <TextBlock Text="Пароль" Foreground="#1D1D1F" FontWeight="SemiBold" />
+                <TextBox PlaceholderText="Введите пароль" PasswordChar="*"
+                         Text="{Binding Password, Mode=TwoWay}" />
+
+                <TextBlock Text="{Binding ErrorMessage}" Foreground="IndianRed"
+                           TextWrapping="Wrap" MinHeight="20" Margin="0,4,0,0" />
+
+                <Button Classes="primary-button" Content="Войти"
+                        Command="{Binding AuthenticateCommand}" Margin="0,6,0,0" />
+                <Button Classes="secondary-button" Content="Создать аккаунт"
+                        Command="{Binding ShowRegistrationCommand}"
+                        HorizontalAlignment="Center" Background="Transparent" BorderThickness="0" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>
