@@ -72,8 +72,12 @@
                     Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     Spacing="12">
-            <Button Classes="secondary-button" Content="Мои игры" />
-            <Button Classes="secondary-button" Content="Таблица рекордов" />
+            <Button Classes="secondary-button"
+                    Content="Мои игры"
+                    Command="{Binding ShowMyGamesCommand}" />
+            <Button Classes="secondary-button"
+                    Content="Таблица рекордов"
+                    Command="{Binding ShowLeaderboardCommand}" />
         </StackPanel>
     </Grid>
 </UserControl>

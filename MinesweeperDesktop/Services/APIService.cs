@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -22,6 +23,73 @@ public class APIService
     public async Task<AuthResp> Register(AuthReq authReq)
     {
         return await SendAuthRequest("API/auth/register", authReq);
+    }
+
+    public async Task<bool> CreateGame(CreateGameReq game)
+    {
+        try
+        {
+            var response = await _httpClient.PostAsJsonAsync("API/games", game);
+            return response.IsSuccessStatusCode;
+        }
+        catch (HttpRequestException)
+        {
+            return false;
+        }
+    }
+
+    public async Task<List<GameListItem>?> GetUserGames(int userId)
+    {
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<List<GameListItem>>(
+                $"API/users/{userId}/games",
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    public async Task<GameDetails?> GetGame(int gameId)
+    {
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<GameDetails>(
+                $"API/games/{gameId}",
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    public async Task<List<LeaderboardEntry>?> GetLeaderboard(int rows, int cols)
+    {
+        try
+        {
+            return await _httpClient.GetFromJsonAsync<List<LeaderboardEntry>>(
+                $"API/leaderboard?rows={rows}&cols={cols}",
+                new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+        }
+        catch (HttpRequestException)
+        {
+            return null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
     }
 
     private async Task<AuthResp> SendAuthRequest(string path, AuthReq authReq)

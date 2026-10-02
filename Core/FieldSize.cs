@@ -4,7 +4,7 @@ namespace ClassLibrary1;
 
 public enum FieldSize
 {
-    [Description("16 × 16")]
+    [Description("20 × 20")]
     Big,
     [Description("12 × 12")]
     Medium,

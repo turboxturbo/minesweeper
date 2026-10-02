@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MinesweeperDesktop.ViewModels"
+             x:Class="MinesweeperDesktop.Views.LeaderboardView"
+             x:DataType="vm:LeaderboardViewModel">
+
+    <Grid Background="#F5F5F7" RowDefinitions="Auto,Auto,*">
+        <Grid Margin="42,28,42,18" ColumnDefinitions="Auto,*">
+            <Button Classes="secondary-button"
+                    Content="‹ Назад"
+                    Command="{Binding BackCommand}"
+                    FontSize="16" />
+            <TextBlock Grid.Column="1"
+                       Text="Таблица лидеров"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="#1D1D1F"
+                       HorizontalAlignment="Center" />
+        </Grid>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="8"
+                    Margin="0,0,0,16">
+            <Button Classes="secondary-button" Content="9 × 9" Command="{Binding ShowSmallCommand}" />
+            <Button Classes="secondary-button" Content="12 × 12" Command="{Binding ShowMediumCommand}" />
+            <Button Classes="secondary-button" Content="20 × 20" Command="{Binding ShowBigCommand}" />
+        </StackPanel>
+
+        <Grid Grid.Row="2" Margin="42,0,42,32" ColumnDefinitions="*,16,*">
+            <Border Padding="18"
+                    Background="White"
+                    BorderBrush="#E5E5EA"
+                    BorderThickness="1"
+                    CornerRadius="16">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <TextBlock Text="{Binding SelectedSize}"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#1D1D1F"
+                               Margin="0,0,0,12" />
+
+                    <ScrollViewer Grid.Row="1">
+                        <ItemsControl ItemsSource="{Binding Entries}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:LeaderboardItemViewModel">
+                                    <Button Command="{Binding ShowMapCommand}"
+                                            HorizontalContentAlignment="Stretch"
+                                            Margin="0,0,0,8"
+                                            Padding="14,10"
+                                            Background="#F9F9FB"
+                                            BorderBrush="#E5E5EA"
+                                            BorderThickness="1"
+                                            CornerRadius="10">
+                                        <Grid ColumnDefinitions="Auto,*,Auto">
+                                            <TextBlock Text="{Binding PositionText}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#6E6E73"
+                                                       Margin="0,0,12,0" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Login}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#1D1D1F" />
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding TimeText}"
+                                                       Margin="16,0,0,0"
+                                                       Foreground="#007AFF"
+                                                       FontWeight="SemiBold" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding ErrorMessage}"
+                               Foreground="#D70015"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Padding="18"
+                    Background="White"
+                    BorderBrush="#E5E5EA"
+                    BorderThickness="1"
+                    CornerRadius="16">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Text="{Binding SelectedGameTitle}"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#1D1D1F"
+                               Margin="0,0,0,12" />
+                    <Grid Grid.Row="1" IsVisible="{Binding IsMapVisible}">
+                        <Border HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Padding="8"
+                                Background="White"
+                                BorderBrush="#E5E5EA"
+                                BorderThickness="1"
+                                CornerRadius="12">
+                            <ItemsControl ItemsSource="{Binding MineCells}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="{Binding MapRows}"
+                                                     Columns="{Binding MapCols}" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MineMapCellViewModel">
+                                        <Border Width="16"
+                                                Height="16"
+                                                Margin="1"
+                                                Background="{Binding Background}"
+                                                CornerRadius="3">
+                                            <TextBlock Text="{Binding Text}"
+                                                       FontSize="10"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{Binding Foreground}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

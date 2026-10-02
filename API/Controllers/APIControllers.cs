@@ -38,9 +38,9 @@ public class APIController : ControllerBase
     }
 
     [HttpGet("leaderboard")]
-    public async Task<IActionResult> GetLeaderboard()
+    public async Task<IActionResult> GetLeaderboard([FromQuery] int rows, [FromQuery] int cols)
     {
-        return await _apiInterfaces.GetLeaderboard();
+        return await _apiInterfaces.GetLeaderboard(rows, cols);
     }
 
     [HttpGet("users/{userId:int}/games")]

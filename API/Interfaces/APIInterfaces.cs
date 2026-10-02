@@ -10,6 +10,6 @@ public interface APIInterfaces
     Task<IActionResult> Registration(RegReq request);
     Task<IActionResult> CreateGame(CreateGameReq request);
     Task<IActionResult> GetGame(int gameId);
-    Task<IActionResult> GetLeaderboard();
+    Task<IActionResult> GetLeaderboard(int rows, int cols);
     Task<IActionResult> GetUserGames(int userId);
 }

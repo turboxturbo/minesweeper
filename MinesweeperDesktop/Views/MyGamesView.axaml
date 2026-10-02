@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MinesweeperDesktop.ViewModels"
+             x:Class="MinesweeperDesktop.Views.MyGamesView"
+             x:DataType="vm:MyGamesViewModel">
+
+    <Grid Background="#F5F5F7" RowDefinitions="Auto,*">
+        <Grid Margin="42,28,42,18" ColumnDefinitions="Auto,*">
+            <Button Classes="secondary-button"
+                    Content="‹ Назад"
+                    Command="{Binding BackCommand}"
+                    FontSize="16" />
+            <TextBlock Grid.Column="1"
+                       Text="Мои игры"
+                       FontSize="28"
+                       FontWeight="SemiBold"
+                       Foreground="#1D1D1F"
+                       HorizontalAlignment="Center" />
+        </Grid>
+
+        <Grid Grid.Row="1" Margin="42,0,42,32" ColumnDefinitions="*,16,*">
+            <Border Padding="18"
+                    Background="White"
+                    BorderBrush="#E5E5EA"
+                    BorderThickness="1"
+                    CornerRadius="16">
+                <Grid RowDefinitions="Auto,*,Auto">
+                    <TextBlock Text="Сохранённые партии"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#1D1D1F"
+                               Margin="0,0,0,12" />
+
+                    <ScrollViewer Grid.Row="1">
+                        <ItemsControl ItemsSource="{Binding Games}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate x:DataType="vm:GameHistoryItemViewModel">
+                                    <Button Command="{Binding ShowMapCommand}"
+                                            HorizontalContentAlignment="Stretch"
+                                            Margin="0,0,0,8"
+                                            Padding="14,10"
+                                            Background="#F9F9FB"
+                                            BorderBrush="#E5E5EA"
+                                            BorderThickness="1"
+                                            CornerRadius="10">
+                                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                                            <TextBlock Text="{Binding ResultText}"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="#1D1D1F" />
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding PlayedAtText}"
+                                                       Foreground="#6E6E73" />
+                                            <TextBlock Grid.Row="1"
+                                                       Text="{Binding DetailsText}"
+                                                       Margin="0,4,0,0"
+                                                       Foreground="#6E6E73" />
+                                        </Grid>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <TextBlock Grid.Row="2"
+                               Text="{Binding ErrorMessage}"
+                               Foreground="#D70015"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,0" />
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="2"
+                    Padding="18"
+                    Background="White"
+                    BorderBrush="#E5E5EA"
+                    BorderThickness="1"
+                    CornerRadius="16">
+                <Grid RowDefinitions="Auto,*">
+                    <TextBlock Text="{Binding SelectedGameTitle}"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="#1D1D1F"
+                               Margin="0,0,0,12" />
+
+                    <Grid Grid.Row="1" IsVisible="{Binding IsMapVisible}">
+                        <Border HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                Padding="8"
+                                Background="#FFFFFF"
+                                BorderBrush="#E5E5EA"
+                                BorderThickness="1"
+                                CornerRadius="12">
+                            <ItemsControl ItemsSource="{Binding MineCells}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="{Binding MapRows}"
+                                                     Columns="{Binding MapCols}" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:MineMapCellViewModel">
+                                        <Border Width="20"
+                                                Height="20"
+                                                Margin="1"
+                                                Background="{Binding Background}"
+                                                CornerRadius="4">
+                                            <TextBlock Text="{Binding Text}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{Binding Foreground}"
+                                                       HorizontalAlignment="Center"
+                                                       VerticalAlignment="Center" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

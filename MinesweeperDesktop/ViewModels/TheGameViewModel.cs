@@ -1,8 +1,11 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Threading.Tasks;
+using Avalonia.Threading;
 using ClassLibrary1;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using MinesweeperDesktop.DTO_s;
 using MinesweeperDesktop.Interfaces;
 
 namespace MinesweeperDesktop.ViewModels;
@@ -12,6 +15,9 @@ public partial class TheGameViewModel : ViewModelBase
     private readonly INavigation _navigation;
     private readonly APIService _apiService;
     private readonly Core _game;
+    private readonly int _userId;
+    private readonly DispatcherTimer _timer;
+    private bool _resultSaveStarted;
 
     public int Rows => _game.Rows;
     public int Cols => _game.Cols;
@@ -25,12 +31,17 @@ public partial class TheGameViewModel : ViewModelBase
         _ => string.Empty
     };
 
-    public TheGameViewModel(INavigation navigation, APIService apiService, Core game)
+    public TheGameViewModel(INavigation navigation, APIService apiService, Core game, int userId)
     {
         _navigation = navigation;
         _apiService = apiService;
         _game = game;
+        _userId = userId;
         CreateBoard();
+
+        _timer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+        _timer.Tick += OnTimerTick;
+        _timer.Start();
     }
 
     private void CreateBoard()
@@ -62,6 +73,19 @@ public partial class TheGameViewModel : ViewModelBase
         RefreshBoard();
     }
 
+    [RelayCommand]
+    private void ExitGame()
+    {
+        _timer.Stop();
+        _navigation.NavigateTo(new GameMenuViewModel(_navigation, _apiService, _userId));
+    }
+
+    private void OnTimerTick(object? sender, EventArgs e)
+    {
+        _game.Update();
+        RefreshBoard();
+    }
+
     private void RefreshBoard()
     {
         foreach (var cell in Cells)
@@ -69,6 +93,31 @@ public partial class TheGameViewModel : ViewModelBase
 
         OnPropertyChanged(nameof(TimeText));
         OnPropertyChanged(nameof(StatusText));
+
+        if (_game.State != GameState.Playing)
+        {
+            _timer.Stop();
+            _ = SaveFinishedGameAsync();
+        }
+    }
+
+    private async Task SaveFinishedGameAsync()
+    {
+        if (_resultSaveStarted)
+            return;
+
+        _resultSaveStarted = true;
+
+        await _apiService.CreateGame(new CreateGameReq
+        {
+            UserId = _userId,
+            Rows = _game.Rows,
+            Cols = _game.Cols,
+            Difficulty = _game.Difficulty,
+            Status = _game.State == GameState.Win,
+            CompletionTimeSeconds = (int)Math.Ceiling(_game.ElapsedTime.TotalSeconds),
+            MineMap = _game.ExportMineMap()
+        });
     }
 }
 

@@ -31,7 +31,7 @@ public class APIServices : APIInterfaces
         {
             return new BadRequestObjectResult(new { status = false, message = "Неверный пароль" });
         }
-        return new OkObjectResult(new { status = true });
+        return new OkObjectResult(new { status = true, userId = user.IdUser });
     }
 
     public async Task<IActionResult> Registration(RegReq request)
@@ -145,21 +145,31 @@ public class APIServices : APIInterfaces
             : new OkObjectResult(game);
     }
 
-    public async Task<IActionResult> GetLeaderboard()
+    public async Task<IActionResult> GetLeaderboard(int rows, int cols)
     {
+        if (rows <= 0 || cols <= 0)
+        {
+            return new BadRequestObjectResult(new { status = false, message = "Размер поля должен быть положительным." });
+        }
+
         var leaderboard = await _db.Games
             .AsNoTracking()
-            .Where(game => game.Status)
-            .GroupBy(game => new { game.IdUser, game.Users.Login })
-            .Select(group => new
+            .Include(game => game.Users)
+            .Include(game => game.FieldSize)
+            .Where(game => game.Status && game.FieldSize.Rows == rows && game.FieldSize.Cols == cols)
+            .OrderBy(game => game.CompletionTimeSeconds)
+            .ThenBy(game => game.PlayedAt)
+            .Take(10)
+            .Select(game => new
             {
-                userId = group.Key.IdUser,
-                login = group.Key.Login,
-                wins = group.Count(),
-                bestCompletionTimeSeconds = group.Min(game => game.CompletionTimeSeconds)
+                id = game.IdGame,
+                userId = game.IdUser,
+                login = game.Users.Login,
+                rows = game.FieldSize.Rows,
+                cols = game.FieldSize.Cols,
+                completionTimeSeconds = game.CompletionTimeSeconds,
+                playedAt = game.PlayedAt
             })
-            .OrderByDescending(item => item.wins)
-            .ThenBy(item => item.bestCompletionTimeSeconds)
             .ToListAsync();
 
         return new OkObjectResult(leaderboard);

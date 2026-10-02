@@ -10,6 +10,7 @@ public partial class GameMenuViewModel : ViewModelBase
 {
     private readonly INavigation _navigation;
     private readonly APIService _apiService;
+    private readonly int _userId;
     public Difficulties[] DifficultyOptions { get; } = Enum.GetValues<Difficulties>();
     public FieldSize[] FieldSizeOptions { get; } = Enum.GetValues<FieldSize>();
     public Timers[] TimerOptions { get; } = Enum.GetValues<Timers>();
@@ -23,10 +24,11 @@ public partial class GameMenuViewModel : ViewModelBase
     [ObservableProperty]
     private Timers _selectedTimer = Timers.TenMinutes;
 
-    public GameMenuViewModel(INavigation navigation, APIService apiService)
+    public GameMenuViewModel(INavigation navigation, APIService apiService, int userId)
     {
         _navigation = navigation;
         _apiService = apiService;
+        _userId = userId;
     }
 
     [RelayCommand]
@@ -39,6 +41,18 @@ public partial class GameMenuViewModel : ViewModelBase
     private void CreateNewGame()
     {
         Core game = new Core(SelectedDifficulty, SelectedFieldSize,  SelectedTimer);
-        _navigation.NavigateTo(new TheGameViewModel(_navigation, _apiService, game));
+        _navigation.NavigateTo(new TheGameViewModel(_navigation, _apiService, game, _userId));
+    }
+
+    [RelayCommand]
+    private void ShowMyGames()
+    {
+        _navigation.NavigateTo(new MyGamesViewModel(_navigation, _apiService, _userId));
+    }
+
+    [RelayCommand]
+    private void ShowLeaderboard()
+    {
+        _navigation.NavigateTo(new LeaderboardViewModel(_navigation, _apiService, _userId));
     }
 }

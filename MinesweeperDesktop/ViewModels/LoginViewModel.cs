@@ -34,7 +34,13 @@ public partial class LoginViewModel : ViewModelBase
 
         Password = string.Empty;
         ErrorMessage = string.Empty;
-        _navigation.NavigateTo(new GameMenuViewModel(_navigation, _apiService));
+        if (response.UserId <= 0)
+        {
+            ErrorMessage = "API не вернул идентификатор пользователя.";
+            return;
+        }
+
+        _navigation.NavigateTo(new GameMenuViewModel(_navigation, _apiService, response.UserId));
     }
 
     [RelayCommand]

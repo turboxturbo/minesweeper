@@ -21,17 +21,17 @@ public class Games
     public int IdGame { get; set; }
     public int IdUser { get; set; }
     [ForeignKey(nameof(IdUser))]
-    public Users Users { get; set; } = new Users();
+    public Users Users { get; set; } = null!;
     public int IdFieldSize { get; set; }
     [ForeignKey(nameof(IdFieldSize))]
-    public FieldSizes FieldSize { get; set; } = new FieldSizes();
+    public FieldSizes FieldSize { get; set; } = null!;
     public bool Status  { get; set; }
     public DateTime PlayedAt { get; set; }
     public int CompletionTimeSeconds { get; set; } 
     public string MineMap { get; set; } = string.Empty;
     public int IdDifficulty { get; set; }
     [ForeignKey(nameof(IdDifficulty))]
-    public Difficulties  Difficulties { get; set; } = new Difficulties();
+    public Difficulties Difficulties { get; set; } = null!;
 }
 
 public class FieldSizes

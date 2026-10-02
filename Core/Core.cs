@@ -39,7 +39,7 @@ public class Core
         {
             FieldSize.Small => (9, 9),
             FieldSize.Medium => (12, 12),
-            FieldSize.Big => (16, 16),
+            FieldSize.Big => (20, 20),
             _ => throw new ArgumentOutOfRangeException(nameof(fieldSize))
         };
     }
@@ -77,7 +77,7 @@ public class Core
         _minesPlaced = false;
 
         State = GameState.Playing;
-        _stopwatch.Start();
+        _stopwatch.Reset();
     }
 
     public void Update()

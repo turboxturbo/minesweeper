@@ -6,7 +6,7 @@
              x:Name="GameView">
 
     <Grid Background="#F5F5F7" RowDefinitions="Auto,*,Auto">
-        <Grid Margin="42,28,42,16" ColumnDefinitions="*,Auto,*">
+        <Grid Margin="42,28,42,16" ColumnDefinitions="*,Auto,Auto,Auto">
             <TextBlock Text="Сапёр"
                        FontSize="28"
                        FontWeight="SemiBold"
@@ -27,9 +27,19 @@
 
             <TextBlock Grid.Column="2"
                        Text="{Binding StatusText}"
-                       HorizontalAlignment="Right"
+                       Margin="20,0,16,0"
                        VerticalAlignment="Center"
                        Foreground="#6E6E73" />
+
+            <Button Grid.Column="3"
+                    Content="Выйти"
+                    Command="{Binding ExitGameCommand}"
+                    Padding="16,8"
+                    Background="White"
+                    BorderBrush="#E5E5EA"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Foreground="#1D1D1F" />
         </Grid>
 
         <Border Grid.Row="1"
